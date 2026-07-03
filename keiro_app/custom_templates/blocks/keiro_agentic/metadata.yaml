@@ -1,0 +1,9 @@
+block_type: transformer
+color: teal
+description: "Keiro Agentic — autonomous multi-step research agent that plans, searches, extracts, and synthesizes (optional charts). Most expensive: 20 credits/call."
+language: python
+name: Keiro Agentic Research
+tags:
+- keiro
+- agentic
+- research

@@ -1,0 +1,9 @@
+block_type: transformer
+color: teal
+description: Keiro Answer — direct synthesized answer to a question with cited web sources. 5 credits/call.
+language: python
+name: Keiro Answer
+tags:
+- keiro
+- answer
+- llm

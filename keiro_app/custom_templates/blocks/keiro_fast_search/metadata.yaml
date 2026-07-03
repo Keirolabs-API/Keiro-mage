@@ -1,0 +1,9 @@
+block_type: data_loader
+color: teal
+description: Keiro Fast Search — multi-engine web search, returns results as a DataFrame. 1 credit/call.
+language: python
+name: Keiro Fast Search
+tags:
+- keiro
+- search
+- web

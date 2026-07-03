@@ -1,0 +1,43 @@
+blocks:
+- all_upstream_blocks_executed: true
+  downstream_blocks:
+  - keiro_enrich
+  name: keiro_trending
+  status: not_executed
+  type: data_loader
+  upstream_blocks: []
+  uuid: keiro_trending
+  color: teal
+- all_upstream_blocks_executed: true
+  downstream_blocks:
+  - keiro_synthesize
+  name: keiro_enrich
+  status: not_executed
+  type: transformer
+  upstream_blocks:
+  - keiro_trending
+  uuid: keiro_enrich
+  color: teal
+- all_upstream_blocks_executed: true
+  downstream_blocks:
+  - keiro_export_intel
+  name: keiro_synthesize
+  status: not_executed
+  type: transformer
+  upstream_blocks:
+  - keiro_enrich
+  uuid: keiro_synthesize
+  color: teal
+- all_upstream_blocks_executed: true
+  downstream_blocks: []
+  name: keiro_export_intel
+  status: not_executed
+  type: data_exporter
+  upstream_blocks:
+  - keiro_synthesize
+  uuid: keiro_export_intel
+  color: teal
+name: keiro_ai_intel
+type: python
+uuid: keiro_ai_intel
+widgets: []

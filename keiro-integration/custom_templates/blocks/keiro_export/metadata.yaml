@@ -1,0 +1,8 @@
+block_type: data_exporter
+color: teal
+description: Keiro Export — write an upstream DataFrame to CSV + JSON under keiro_intel_output/ in the repo. Free.
+language: python
+name: Keiro Export
+tags:
+- keiro
+- export

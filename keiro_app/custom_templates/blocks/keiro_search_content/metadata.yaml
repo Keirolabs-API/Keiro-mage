@@ -1,0 +1,10 @@
+block_type: data_loader
+color: teal
+description: Keiro Search + Content — search the web, scrape clean markdown + TLDR/tags/entities per result. Optional inline vector embeddings for RAG. 3 credits/call.
+language: python
+name: Keiro Search + Content (RAG)
+tags:
+- keiro
+- search
+- rag
+- embeddings
