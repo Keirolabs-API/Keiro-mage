@@ -1,5 +1,12 @@
 # Keiro × Mage
 
+> ### One command — download + setup
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/Keirolabs-API/Keiro-mage/main/install.sh | bash
+> ```
+> Lays out a runnable Mage project wired with the Keiro blocks, creates a venv,
+> installs Mage, and writes your key to `.env.keiro`. Then `cd keiro-mage-app && ./start.sh`.
+
 Wire [Keiro](https://kierolabs.space) web search, scraping, extraction, Q&A,
 agentic research, and batch jobs into [Mage](https://github.com/mage-ai/mage-ai)
 pipelines. Optional inline vector embeddings make one block a full RAG

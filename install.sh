@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# One-command install + setup for Keiro × Mage.
+# Keiro × Mage — one-command download + setup.
 #
 #   curl -fsSL https://raw.githubusercontent.com/Keirolabs-API/Keiro-mage/main/install.sh | bash
 #
-# Boots a runnable Mage project (the bundled `keiro_app`) wired with the Keiro
-# blocks, creates a venv, installs Mage, and writes your Keiro key to
-# `.env.keiro`. Re-runnable.
+#   # or, from a clone of this repo:
+#   git clone https://github.com/Keirolabs-API/Keiro-mage.git && cd Keiro-mage && ./install.sh
+#
+# Lays out a runnable Mage project (the bundled `keiro_app`) wired with the
+# Keiro blocks, creates a venv, installs Mage, and writes your Keiro key to
+# `.env.keiro`. Re-runnable. Env overrides: APP_DIR, KEIRO_API_KEY, REPO.
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-keiro-mage-app}"
@@ -15,10 +18,14 @@ KEY="${KEIRO_API_KEY:-}"
 command -v git >/dev/null 2>&1 || { echo "✗ git required"; exit 1; }
 command -v python3 >/dev/null 2>&1 || { echo "✗ python3 required"; exit 1; }
 
-echo "▶ Fetching Keiro × Mage…"
-SRC="$(mktemp -d)"
-trap 'rm -rf "$SRC"' EXIT
-git clone --depth 1 "$REPO" "$SRC" >/dev/null
+# Source: use the repo we're sitting in if it looks like this repo, else clone.
+if [ -f "keiro-integration/keiro_mage.py" ] && [ -d "keiro_app" ]; then
+  SRC="$(pwd)"
+else
+  echo "▶ Fetching Keiro × Mage…"
+  SRC="$(mktemp -d)"; trap 'rm -rf "$SRC"' EXIT
+  git clone --depth 1 "$REPO" "$SRC" >/dev/null
+fi
 
 echo "▶ Laying out $APP_DIR/…"
 mkdir -p "$APP_DIR"
