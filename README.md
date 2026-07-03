@@ -5,6 +5,8 @@ agentic research, and batch jobs into [Mage](https://github.com/mage-ai/mage-ai)
 pipelines. Optional inline vector embeddings make one block a full RAG
 ingestion step.
 
+> **Docs:** [Keiro full reference](keiro.md) · [Mage integration guide](docs.md)
+
 ## Quickstart — one command
 
 ```bash
